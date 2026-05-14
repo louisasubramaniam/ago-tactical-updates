@@ -1,0 +1,547 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --ago-navy: #1e293b;
+  --ago-navy-light: #334155;
+  --ago-gold: #b8964a;
+  --ago-gold-light: #caa85e;
+  --ago-accent: #3b82f6;
+  --ago-accent-light: #60a5fa;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --surface-hover: #f1f5f9;
+  --border: #e2e8f0;
+  --border-subtle: #f1f5f9;
+  --muted: #64748b;
+}
+
+html.dark {
+  --ago-navy: #1e293b;
+  --ago-navy-light: #334155;
+  --ago-gold: #c9a84e;
+  --ago-gold-light: #d4b868;
+  --background: #0c1017;
+  --foreground: #e2e8f0;
+  --surface: #151c28;
+  --surface-hover: #1e293b;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.04);
+  --muted: #94a3b8;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Classification banner */
+.ago-classification-banner {
+  background: #fef2f2;
+  border-bottom: 1px solid #fca5a5;
+  padding: 0.5rem 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #dc2626;
+  flex-shrink: 0;
+}
+
+html.dark .ago-classification-banner {
+  background: rgba(153, 27, 27, 0.15);
+  border-bottom-color: rgba(220, 38, 38, 0.2);
+  color: #f87171;
+}
+
+/* Shell layout */
+.ago-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* Centered content container */
+.ago-container {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+/* Top bar */
+.ago-topbar {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+  padding: 0.5rem 1.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.ago-topbar > .ago-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 1100px;
+  flex-wrap: wrap;
+}
+
+html.dark .ago-topbar {
+  background: var(--surface);
+  border-bottom-color: var(--border);
+}
+
+.ago-crest {
+  height: 1.75rem;
+  width: auto;
+}
+
+html.dark .ago-crest {
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
+.ago-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+  white-space: nowrap;
+  margin: 0;
+  padding: 0;
+}
+
+html.dark .ago-title {
+  color: var(--foreground);
+}
+
+/* Role tabs */
+.ago-role-tabs {
+  display: flex;
+  gap: 0.5rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+button.ago-role-tab {
+  padding: 6px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+button.ago-role-tab:hover {
+  color: var(--foreground);
+  background: var(--surface-hover);
+  border-color: var(--ago-gold-light);
+}
+
+button.ago-role-tab.is-active {
+  background: var(--ago-navy);
+  color: #ffffff;
+  font-weight: 600;
+  border-color: var(--ago-navy);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+html.dark button.ago-role-tab {
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+html.dark button.ago-role-tab:hover {
+  color: var(--foreground);
+  background: var(--surface-hover);
+  border-color: var(--ago-accent-light);
+}
+
+html.dark button.ago-role-tab.is-active {
+  background: var(--ago-accent);
+  color: #ffffff;
+  border-color: var(--ago-accent);
+  box-shadow: none;
+}
+
+/* Add button (dashed pill — matches Ruby "Add item" style) */
+.ago-add-btn {
+  padding: 4px 12px;
+  border-radius: 9999px;
+  border: 2px dashed #9ca3af;
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  white-space: nowrap;
+  line-height: 1.25rem;
+}
+
+.ago-add-btn:hover {
+  background: var(--surface-hover);
+}
+
+html.dark .ago-add-btn {
+  background: #374151;
+  color: #e5e7eb;
+  border-color: #6b7280;
+}
+
+html.dark .ago-add-btn:hover {
+  background: #4b5563;
+}
+
+/* Inline stats */
+.ago-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+}
+
+.ago-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: 0.75rem;
+  color: var(--muted);
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--border-subtle);
+  border: 1px solid var(--border);
+}
+
+html.dark .ago-stat {
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--border);
+}
+
+.ago-stat-value {
+  font-weight: 600;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+html.dark .ago-stat-value {
+  color: var(--foreground);
+}
+
+/* Theme toggle */
+button.ago-theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 0;
+}
+
+button.ago-theme-toggle:hover {
+  background: var(--surface-hover);
+  color: var(--foreground);
+}
+
+html.dark button.ago-theme-toggle {
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+html.dark button.ago-theme-toggle:hover {
+  background: var(--surface-hover);
+  color: var(--foreground);
+}
+
+/* Main content */
+.ago-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+.ago-main > .ago-container {
+  height: 100%;
+}
+
+html.dark .ago-main {
+  background: var(--background);
+}
+
+@media (max-width: 767px) {
+  .ago-topbar {
+    padding: 0 0.75rem;
+    height: auto;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .ago-topbar > .ago-container {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .ago-stats {
+    display: none;
+  }
+
+  .ago-main {
+    padding: 0.75rem;
+  }
+}
+
+/* Update cards */
+.update-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  min-width: 0;
+}
+
+.update-card:hover {
+  border-color: var(--ago-gold);
+  box-shadow: 0 0 8px rgba(184, 150, 74, 0.25);
+}
+
+html.dark .update-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+html.dark .update-card:hover {
+  border-color: var(--ago-accent-light);
+  box-shadow: 0 0 8px rgba(96, 165, 250, 0.25);
+}
+
+.update-card.is-dragging {
+  opacity: 0.5;
+  border-color: var(--ago-accent);
+}
+
+.update-card.drag-over {
+  border-color: var(--ago-accent);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+}
+
+html.dark .update-card.drag-over {
+  border-color: var(--ago-accent-light);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.12) transparent;
+}
+
+html.dark * {
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.12); border-radius: 3px; }
+html.dark ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); }
+
+/* Focus ring */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ago-accent);
+}
+
+html.dark :focus-visible {
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ago-accent-light);
+}
+
+/* Dark mode form defaults */
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: rgba(15, 23, 42, 0.9);
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: rgba(226, 232, 240, 0.4);
+}
+
+/* Rich text editor */
+.rte-wrapper {
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+html.dark .rte-wrapper {
+  border-color: rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.rte-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.375rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--border-subtle);
+}
+
+html.dark .rte-toolbar {
+  border-bottom-color: rgba(148, 163, 184, 0.15);
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.rte-toolbar-btn {
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.rte-toolbar-btn:hover {
+  background: var(--surface-hover);
+  color: var(--foreground);
+}
+
+.rte-toolbar-btn.is-active {
+  background: rgba(59, 130, 246, 0.08);
+  color: var(--ago-accent);
+}
+
+html.dark .rte-toolbar-btn {
+  color: #d1d5db;
+}
+
+html.dark .rte-toolbar-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .rte-toolbar-btn.is-active {
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--ago-accent-light);
+}
+
+.rte-divider {
+  width: 1px;
+  height: 1rem;
+  margin: 0 0.125rem;
+  background: var(--border);
+}
+
+html.dark .rte-divider {
+  background: rgba(148, 163, 184, 0.2);
+}
+
+.rte-content {
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--foreground);
+}
+
+html.dark .rte-content {
+  color: #e2e8f0;
+}
+
+.rte-content .tiptap {
+  outline: none;
+  min-height: inherit;
+}
+
+.rte-content .tiptap p {
+  margin: 0;
+}
+
+.rte-content .tiptap p + p {
+  margin-top: 0.25em;
+}
+
+.rte-content .tiptap ul,
+.rte-content .tiptap ol {
+  padding-left: 1.5em;
+  margin: 0.25em 0;
+}
+
+.rte-content .tiptap li {
+  margin: 0.125em 0;
+}
+
+.rte-content .tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #9ca3af;
+  pointer-events: none;
+  height: 0;
+}
+
+html.dark .rte-content .tiptap p.is-editor-empty:first-child::before {
+  color: rgba(226, 232, 240, 0.35);
+}
+
+/* Rich text display (rendered update cards) */
+.rich-text-display p {
+  margin: 0;
+}
+
+.rich-text-display p + p {
+  margin-top: 0.25em;
+}
+
+.rich-text-display ul,
+.rich-text-display ol {
+  padding-left: 1.5em;
+  margin: 0.25em 0;
+}
+
+.rich-text-display li {
+  margin: 0.125em 0;
+}
